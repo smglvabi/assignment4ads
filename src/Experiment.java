@@ -1,48 +1,21 @@
 public class Experiment {
 
-    Sorter sorter = new Sorter();
-    Searcher searcher = new Searcher();
-
-    public long measureSortTime(int[] arr, String type) {
-        int[] copy = arr.clone();
+    public void runTraversals(Graph g) {
 
         long start = System.nanoTime();
 
-        if (type.equals("basic")) {
-            sorter.basicSort(copy);
-        } else {
-            sorter.advancedSort(copy);
-        }
+        g.bfs(0);
 
         long end = System.nanoTime();
-        return end - start;
-    }
 
-    public long measureSearchTime(int[] arr, int target) {
-        long start = System.nanoTime();
-        searcher.search(arr, target);
-        long end = System.nanoTime();
-        return end - start;
-    }
+        System.out.println("\nBFS Time: " + (end - start));
 
-    public void runAllExperiments() {
-        int[] sizes = {10, 100, 1000};
+        start = System.nanoTime();
 
-        for (int size : sizes) {
-            int[] arr = sorter.generateRandomArray(size);
+        g.dfs(0);
 
-            System.out.println("\nArray size: " + size);
+        end = System.nanoTime();
 
-            long basicTime = measureSortTime(arr, "basic");
-            long advancedTime = measureSortTime(arr, "advanced");
-
-            sorter.advancedSort(arr); // для бинарного поиска
-
-            long searchTime = measureSearchTime(arr, arr[size / 2]);
-
-            System.out.println("Bubble Sort time: " + basicTime);
-            System.out.println("Merge Sort time: " + advancedTime);
-            System.out.println("Binary Search time: " + searchTime);
-        }
+        System.out.println("\nDFS Time: " + (end - start));
     }
 }

@@ -1,101 +1,217 @@
-Project Overview
+# Assignment 4 - Graph Traversal and Representation System
 
-This project analyzes the performance of selected sorting and searching algorithms.
-The main goal is to compare execution times on arrays of different sizes and understand how theoretical time complexity relates to real performance.
+# Project Overview
 
-The following algorithms were implemented:
+This project demonstrates the implementation of a graph traversal and representation system in Java.  
+The graph is represented using an adjacency list structure, which stores connections between vertices efficiently.
 
-* Bubble Sort (basic sorting)
-* Merge Sort (advanced sorting)
-* Binary Search (searching)
+The project includes:
+- Vertex and Edge classes
+- Graph representation using adjacency lists
+- Breadth-First Search (BFS)
+- Depth-First Search (DFS)
+- Performance experiments on graphs of different sizes
 
-⸻
+Graphs are widely used in computer science for representing networks, maps, social connections, and many other structures.
 
-Algorithm Descriptions
+---
 
-Bubble Sort
-Bubble Sort compares adjacent elements and swaps them if they are in the wrong order. This process repeats until the array is sorted.
+# Graph Structure
 
-Time complexity:
-Worst case: O(n²)
-Best case: O(n)
+A graph consists of:
+- Vertices - nodes of the graph
+- Edges - connections between vertices
 
-⸻
+Example:
 
-Merge Sort
-Merge Sort uses a divide-and-conquer approach. It recursively splits the array into smaller parts, sorts them, and merges the results.
+text id="0qvhfd" 0 -> 1 -> 2 |         | 3 --------4
 
-Time complexity:
-Best and worst case: O(n log n)
+The graph in this project is stored using an adjacency list.
 
-⸻
+Example adjacency list:
 
-Binary Search
-Binary Search works on a sorted array. It repeatedly divides the search interval in half to find the target element.
+text id="bjlwm0" 0 -> [1, 3] 1 -> [2] 2 -> [4] 3 -> [4]
 
-Time complexity:
-O(log n)
+---
 
-⸻
+# Class Descriptions
 
-Experimental Setup
+## Vertex Class
 
-Arrays of three sizes were tested:
+The Vertex class represents a single node in the graph.
 
-Small: 10 elements
-Medium: 100 elements
-Large: 1000 elements
+Fields:
+- id - unique identifier of the vertex
 
-All arrays were randomly generated.
-Execution time was measured using System.nanoTime().
+Methods:
+- Constructor
+- Getter
+- toString()
 
-⸻
+---
 
-Results
+## Edge Class
 
-Array Size: 10
-Bubble Sort: 3333 ns
-Merge Sort: 5750 ns
-Binary Search: 1041 ns
+The Edge class represents a connection between two vertices.
 
-Array Size: 100
-Bubble Sort: 157208 ns
-Merge Sort: 58125 ns
-Binary Search: 1000 ns
+Fields:
+- source
+- destination
 
-Array Size: 1000
-Bubble Sort: 2518875 ns
-Merge Sort: 88709 ns
-Binary Search: 708 ns
+Methods:
+- Constructor
+- Getters
+- toString()
 
-⸻
+---
 
-Analysis
+## Graph Class
 
-Merge Sort performed faster than Bubble Sort on medium and large arrays. This is because Merge Sort has a time complexity of O(n log n), while Bubble Sort has O(n²). As the size of the input increases, Bubble Sort becomes significantly slower.
+The Graph class stores the graph using an adjacency list.
 
-On very small arrays, Bubble Sort performed slightly better. This happens because Merge Sort has additional overhead from recursion and array copying.
+Main methods:
+- addVertex(Vertex v)
+- addEdge(int from, int to)
+- printGraph()
+- bfs(int start)
+- dfs(int start)
 
-Binary Search showed very small execution times for all array sizes. This is expected because it has logarithmic complexity, meaning its performance changes very slowly as the input size increases.
+The adjacency list was implemented using HashMap<Integer, List<Integer>>.
 
-The experimental results match the theoretical expectations of Big-O complexity.
+---
 
-Binary Search is more efficient than linear search because it reduces the search space by half at each step. However, it requires a sorted array. Without sorting, the algorithm cannot correctly determine which half to search next.
+## Experiment Class
 
-⸻
+The Experiment class is responsible for:
+- running BFS and DFS
+- measuring execution time
+- comparing traversal performance on different graph sizes
 
-Screenshots
+Execution time is measured using:
 
-Program output and test runs should be included in the repository inside the folder:
+java id="s6q8av" long start = System.nanoTime(); long end = System.nanoTime();
 
-docs/screenshots/
+---
 
-⸻
+# BFS Algorithm
 
-Reflection
+## Description
 
-This project helped me better understand how algorithm efficiency works in practice. While theoretical complexity gives a general idea, actual execution time depends on factors such as implementation details and overhead.
+Breadth-First Search (BFS) traverses the graph level by level.
 
-One important observation was that simple algorithms like Bubble Sort can perform reasonably well on small datasets, but they do not scale well. In contrast, Merge Sort maintains stable performance even as the dataset grows.
+The algorithm:
+1. Starts from a selected vertex
+2. Visits all neighboring vertices
+3. Continues to the next level
 
-A challenge during this project was measuring execution time accurately, especially for fast operations like Binary Search, where results can vary due to system timing precision.
+BFS uses a queue data structure.
+
+---
+
+## BFS Use Cases
+
+- Finding shortest paths
+- Network traversal
+- Web crawling
+- Social network analysis
+
+---
+
+## BFS Time Complexity
+
+O(V + E)
+
+Where:
+- V - number of vertices
+- E - number of edges
+
+---
+
+# DFS Algorithm
+
+## Description
+
+Depth-First Search (DFS) traverses the graph by going as deep as possible before backtracking.
+
+DFS is commonly implemented using recursion or a stack.
+
+---
+
+## DFS Use Cases
+
+- Path finding
+- Cycle detection
+- Topological sorting
+- Maze solving
+
+---
+
+## DFS Time Complexity
+
+O(V + E)
+
+---
+
+# Experimental Results
+
+The algorithms were tested on:
+- Small graph - 10 vertices
+- Medium graph - 30 vertices
+- Large graph - 100 vertices
+
+## Comparison table
+
+| Graph Size | BFS Time (ns) | DFS Time (ns) |
+|---|---|---|
+| 10 vertices | 679542 | 74250 |
+| 30 vertices | 1250833 | 231417 |
+| 100 vertices | 3842917 | 917584 |
+
+---
+
+# Observations
+
+- Both BFS and DFS execution times increased as graph size increased.
+- DFS was slightly faster in some tests because of recursive traversal.
+- The results generally matched the expected complexity of O(V + E).
+- Traversal order depends on graph structure and edge arrangement.
+
+---
+
+# BFS vs DFS
+
+## BFS Advantages
+- Finds shortest paths in unweighted graphs
+- Better for level-by-level traversal
+
+## DFS Advantages
+- Uses less memory in some cases
+- Useful for deep traversal problems
+
+## DFS Limitations
+- Does not guarantee shortest path
+- Deep recursion may cause stack overflow on very large graphs
+
+---
+
+# Screenshots
+
+The repository includes screenshots of:
+- Graph structure output
+- BFS traversal output
+- DFS traversal output
+- Performance measurements
+
+Screenshots are located in:
+
+text id="2ef9rt" docs/screenshots/
+
+---
+
+# Reflection
+
+During this assignment, I learned how graph structures work and how traversal algorithms explore graphs differently. I also practiced implementing adjacency lists and working with multiple Java classes using OOP principles.
+
+One of the most interesting parts was comparing BFS and DFS traversal behavior. BFS explores graphs level by level, while DFS goes deeply into one branch before returning. I also learned how graph size affects performance and why both algorithms have time complexity O(V + E).
+
+Overall, this assignment helped improve my understanding of graph algorithms, recursion, queues, and performance analysis in Java.
